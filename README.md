@@ -1,16 +1,31 @@
-# Session Mate
+![Session Mate. Your tabs, saved.](assets/banner.png)
 
 Save your open Firefox tabs and bring them back whenever you need them. Works offline. Sends no data.
 
 **Contents:** [What it does](#what-it-does) · [Privacy](#privacy) · [Get it](#get-it) · [How to use](#how-to-use) · [For developers](#for-developers)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/session-dark.png">
+  <img src="assets/screenshots/session-light.png" alt="Session Mate with a saved session open: the list of saved and automatic sessions on the left, and the tabs of two windows on the right" width="840">
+</picture>
+
 ## What it does
 
 ### Save your tabs
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/popup-dark.png">
+  <img src="assets/screenshots/popup-light.png" alt="The Session Mate popup: a name box, the Save all windows and Save this window buttons, and five recent sessions with Restore buttons" width="344">
+</picture>
+
 Save every window, or only the current one, under a name you choose. Saved sessions stay until you delete them.
 
 ### Recover tabs you lost
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/settings-dark.png">
+  <img src="assets/screenshots/settings-light.png" alt="The Settings page, with the options for automatic saves, appearance and backup" width="840">
+</picture>
 
 Session Mate saves automatically when your tabs change. You can also save every few minutes. After Firefox closes, restarts or crashes, your last tabs are listed under **Automatic**.
 
@@ -19,6 +34,11 @@ Session Mate saves automatically when your tabs change. You can also save every 
 Restore a whole session, one window or a single tab. Restored tabs load when you select them, except pinned tabs.
 
 ### Find any tab
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/search-dark.png">
+  <img src="assets/screenshots/search-light.png" alt="A search for the word tile: two saved sessions match, and three matching tabs are shown" width="840">
+</picture>
 
 Search the titles and addresses in every session at once.
 
@@ -126,6 +146,26 @@ The extension itself has no dependencies and no build step. You can also open `a
 
 1. Run `npm test` for the unit tests.
 2. Run `npm run lint` for Mozilla's extension checks. The warning about Firefox for Android is expected, because the app is for desktop only.
+
+</details>
+
+<details>
+<summary><strong>Update the screenshots</strong></summary>
+
+Run `node assets/make_screenshots.mjs`. If Firefox is not found, add the path to it at the end of the command.
+
+The script opens the extension in a hidden Firefox with an empty profile and made-up sessions. It writes the README images to `assets/screenshots/` and the Firefox Add-ons images to `assets/store/`.
+
+</details>
+
+<details>
+<summary><strong>Update the icon and brand images</strong></summary>
+
+1. Change the SVG files in `assets/icon/`, or the colours and tagline in `assets/brand.json`.
+2. Install Python 3.9 or later, then run `pip install PySide6-Essentials`.
+3. Run `python assets/make_assets.py`.
+
+The script rebuilds the icon files, banner, social card and brand board. It also copies the icons into the extension.
 
 </details>
 

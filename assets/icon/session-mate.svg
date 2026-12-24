@@ -1,0 +1,9 @@
+<!-- Session Mate icon (master): tabs filed in a holder. Used at 48 px and larger. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <g transform="scale(32)">
+    <rect width="32" height="32" rx="7.5" fill="#13857e"/>
+    <rect x="10" y="6" width="12" height="2.5" rx="1.25" fill="#9fded8"/>
+    <rect x="8" y="10" width="16" height="2.5" rx="1.25" fill="#9fded8"/>
+    <path d="M8 14h3.200c.8 0 1.300.5 1.600 1.200a3.450 3.450 0 0 0 6.400 0c.3-.7.8-1.200 1.600-1.200H24a2 2 0 0 1 2 2v7a3.500 3.500 0 0 1-3.500 3.500h-13A3.500 3.500 0 0 1 6 23v-7a2 2 0 0 1 2-2z" fill="#ffffff"/>
+  </g>
+</svg>

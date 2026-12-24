@@ -1,0 +1,17 @@
+{
+  "name": "Session Mate",
+  "tagline": "Your tabs, saved.",
+  "subline": "Firefox extension",
+  "icon": "icon/session-mate.svg",
+  "icon_small": "icon/session-mate-small.svg",
+  "fonts": {
+    "ui": ["SF Pro Display", ".AppleSystemUIFont", "Segoe UI", "Inter", "Helvetica Neue", "Arial"],
+    "mono": ["SF Mono", "Menlo", "Cascadia Mono", "Consolas", "DejaVu Sans Mono"]
+  },
+  "accent": "#0b6e69",
+  "semantic": { "error": "#a92b2b" },
+  "themes": {
+    "dark": { "accent": "#5cc5bc", "bg": "#1b1c1d", "surface": "#242627", "border": "#37393a", "text": "#eceeee", "text_secondary": "#b4babb", "text_muted": "#7d8587" },
+    "light": { "bg": "#f4f5f5", "surface": "#ffffff", "border": "#dde1e1", "text": "#1b1f20", "text_secondary": "#505a5c", "text_muted": "#7f898b" }
+  }
+}
