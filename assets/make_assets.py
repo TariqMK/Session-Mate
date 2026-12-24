@@ -12,6 +12,7 @@ Writes:
   assets/brand-board.png             1600 x 1250 px at 2x, the whole brand on one page
   extension/icons/icon.svg           copy of the master icon
   extension/icons/icon-small.svg     copy of the small icon
+  docs/                              icon.svg, apple-touch-icon.png and social-card.png, for the website
 """
 
 import json
@@ -147,6 +148,20 @@ def make_brand_board(brand):
     print(f"Wrote assets/brand-board.png ({image.width()} x {image.height()} px)")
 
 
+def make_site_copies(brand):
+    """The website can only use files in docs/, so it has its own copies."""
+    docs = ASSETS.parent / "docs"
+    shutil.copyfile(ASSETS / brand["icon"], docs / "icon.svg")
+    shutil.copyfile(ASSETS / "social-card.png", docs / "social-card.png")
+    # iOS rounds the corners itself and shows transparency as black, so this one is a full square.
+    image, painter = new_image(180, 180)
+    draw_icon(painter, ASSETS / brand["icon"], QRectF(0, 0, 180, 180))
+    painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationOver)
+    painter.fillRect(0, 0, 180, 180, QColor("#13857e"))
+    save(image, painter, docs / "apple-touch-icon.png")
+    print("Wrote docs/icon.svg and docs/social-card.png")
+
+
 def main():
     app = QGuiApplication(sys.argv[:1])  # noqa: F841 - Qt needs an application object for fonts.
     brand = json.loads((ASSETS / "brand.json").read_text(encoding="utf-8"))
@@ -154,6 +169,7 @@ def main():
     make_banner(brand)
     make_social_card(brand)
     make_brand_board(brand)
+    make_site_copies(brand)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- Session Mate product page: one page, no build step. Styles are in style.css, live previews and downloads in app.js. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Session Mate. Your tabs, saved.</title>
+  <meta name="description" content="Save your open Firefox tabs and bring them back whenever you need them. Free, works offline, no tracking.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1c1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://tariqmk.github.io/Session-Mate/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Session Mate">
+  <meta property="og:description" content="Your tabs, saved. A free Firefox extension that works offline.">
+  <meta property="og:url" content="https://tariqmk.github.io/Session-Mate/">
+  <meta property="og:image" content="https://tariqmk.github.io/Session-Mate/social-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Session Mate. Your tabs, saved.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tariqmk.github.io/Session-Mate/social-card.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="icon.svg" alt="" width="28" height="28">Session Mate</a>
+      <nav aria-label="Page">
+        <a href="#features">Features</a>
+        <a href="https://github.com/TariqMK/Session-Mate">GitHub</a>
+      </nav>
+      <a class="button small" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <h1>Your tabs, saved.</h1>
+      <p class="lead">Session Mate keeps your open Firefox tabs and brings them back whenever you need them, even after Firefox closes or crashes.</p>
+      <div class="cta">
+        <a class="button primary" id="hero-download" href="https://github.com/TariqMK/Session-Mate/releases/latest">Get it for Firefox</a>
+        <a class="button" href="https://github.com/TariqMK/Session-Mate">View source</a>
+      </div>
+      <p class="meta" id="hero-meta">Free · Works offline · No tracking</p>
+
+      <div class="holder live">
+        <div class="card-edge one"></div>
+        <div class="card-edge two"></div>
+        <div class="app" id="app" role="group" aria-label="Working preview of Session Mate with made-up sessions">
+          <aside>
+            <div class="app-name"><img src="icon.svg" alt="" width="24" height="24">Session Mate</div>
+            <input id="app-search" type="search" placeholder="Search sessions and tabs" aria-label="Search the preview's sessions and tabs" autocomplete="off">
+            <div id="app-nav"></div>
+          </aside>
+          <div class="app-main" id="app-main"></div>
+          <div class="toast" id="app-toast"></div>
+        </div>
+      </div>
+      <p class="hint live">This is a preview with made-up tabs.<span class="big"> Select a session or search to try it.</span></p>
+    </section>
+
+    <section class="principles wrap" aria-label="What sets it apart">
+      <div><h2>Stays on your computer.</h2><p>Works offline. No accounts, no tracking, no adverts. Your sessions are kept in Firefox and sent nowhere.</p></div>
+      <div><h2>Saves without being asked.</h2><p>When your tabs change, Session Mate saves them about two seconds later. You don't have to remember.</p></div>
+      <div><h2>Opens without the wait.</h2><p>Restored tabs load when you select them, so a big session doesn't load all at once. Only pinned tabs load straight away.</p></div>
+    </section>
+
+    <section class="features wrap" id="features">
+      <h2 class="title">Close Firefox. Keep your place.</h2>
+
+      <article class="panel wide" id="recover">
+        <h3 class="tab">Automatic</h3>
+        <div class="body">
+          <div class="words">
+            <h4>Lost tabs are waiting for you</h4>
+            <p>Firefox closed, restarted or crashed? Your last tabs are in the list the next time it starts. One click brings them back.</p>
+          </div>
+          <div class="stage live" id="recover-stage" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <div class="pair">
+        <article class="panel" id="find">
+          <h3 class="tab">Search</h3>
+          <div class="body">
+            <div class="words">
+              <h4>Find the tab you're thinking of</h4>
+              <p>Type any part of a title or address. Every session is searched at once.</p>
+            </div>
+            <div class="stage live">
+              <input id="find-input" type="search" placeholder="Search sessions and tabs" aria-label="Try the search with made-up sessions" autocomplete="off">
+              <div id="find-results"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" id="export">
+          <h3 class="tab">Export</h3>
+          <div class="body">
+            <div class="words">
+              <h4>Take your tabs anywhere</h4>
+              <p>Turn a session into a spreadsheet, a web page to share or a plain list.</p>
+            </div>
+            <div class="stage live">
+              <div class="formats" id="formats" role="group" aria-label="Export format"></div>
+              <div class="sheet" id="sheet"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel wide" id="count">
+        <h3 class="tab">Toolbar</h3>
+        <div class="body">
+          <div class="words">
+            <h4>Know how many tabs you have open</h4>
+            <p>The number sits on the Session Mate icon. Prefer not to know? Turn it off.</p>
+          </div>
+          <div class="stage live" id="count-stage" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <h2 class="title second">Everything it does</h2>
+      <ul class="grid">
+        <li><b>Save it all, or one window</b>Keep every window, or only the one you're in.</li>
+        <li><b>Names you choose</b>Saved sessions stay until you delete them.</li>
+        <li><b>Automatic saves</b>A copy is kept each time your tabs change.</li>
+        <li><b>Timed saves</b>Add a save every few minutes if you like.</li>
+        <li><b>Previous session</b>Your last tabs are listed when Firefox starts again.</li>
+        <li><b>Restore what you need</b>A whole session, one window or a single tab.</li>
+        <li><b>Search everything</b>Titles and addresses, in every session.</li>
+        <li><b>Export</b>Spreadsheet, web page or plain text.</li>
+        <li><b>Back up and move</b>Take all your sessions to another computer in one file.</li>
+        <li><b>Tab count</b>The number of open tabs, on the icon.</li>
+        <li><b>Light and dark</b>Matches your system, or stays how you set it.</li>
+        <li><b>Private windows</b>Never saved and never counted.</li>
+      </ul>
+    </section>
+
+    <section class="download wrap" id="download">
+      <h2 class="title">Get Session Mate</h2>
+      <article class="panel">
+        <h3 class="tab">Firefox</h3>
+        <div class="body">
+          <div class="words">
+            <h4>One download for Windows, macOS and Linux</h4>
+            <p>You need Firefox 140 or later on a computer. It doesn't run on phones or in other browsers.</p>
+            <a class="button primary" id="card-download" href="https://github.com/TariqMK/Session-Mate/releases/latest">Get it for Firefox</a>
+            <p class="meta" id="dl-version">Free · .xpi file</p>
+          </div>
+          <ol>
+            <li>Open this page in Firefox and select the download.</li>
+            <li>Select <b>Add</b> when Firefox asks. It needs access to your tabs to read their titles and addresses.</li>
+            <li>Select the Session Mate icon, then <b>Save all windows</b>.</li>
+          </ol>
+        </div>
+      </article>
+      <p class="fine">Removing Session Mate also deletes its sessions, so back them up first in Settings. Want to build it yourself? See the <a href="https://github.com/TariqMK/Session-Mate#for-developers">developer notes</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="brand"><img src="icon.svg" alt="" width="24" height="24">Session Mate</span>
+      <p>Not made by or connected with Mozilla. Firefox is a trademark of the Mozilla Foundation. This page asks GitHub for the latest version and contacts nobody else.</p>
+      <nav aria-label="Project">
+        <a href="https://github.com/TariqMK/Session-Mate">GitHub</a>
+        <a href="https://github.com/TariqMK/Session-Mate/releases">Releases</a>
+        <a href="https://github.com/TariqMK/Session-Mate/issues">Issues</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
