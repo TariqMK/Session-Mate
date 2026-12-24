@@ -1,0 +1,17 @@
+{
+  "name": "session-mate",
+  "version": "0.0.0-dev",
+  "private": true,
+  "description": "Save, restore and export your Firefox tabs.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "web-ext lint --source-dir extension --self-hosted",
+    "start": "web-ext run --source-dir extension",
+    "build": "web-ext build --source-dir extension --artifacts-dir dist --overwrite-dest"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
+  }
+}

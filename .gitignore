@@ -1,0 +1,49 @@
+# Private notes and builds
+Meta/
+
+# Virtual environments
+venv/
+.venv/
+
+# Dependencies and build output
+node_modules/
+dist/
+web-ext-artifacts/
+
+# Secrets
+.env
+.web-extension-id
+
+# OS and logs
+.DS_Store
+*.log
+
+# AI tools
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.agents/
+.codex/
+.gemini/
+GEMINI.md
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.codeium/
+.continue/
+.aider*
+.clinerules
+.cline/
+.roo/
+.roomodes
+.kiro/
+.junie/
+.amazonq/
+.specstory/
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.mcp.json

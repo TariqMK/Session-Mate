@@ -1,0 +1,17 @@
+/* Toolbar popup layout. */
+body { width: 344px; }
+header, form, #status { padding: 0 16px; }
+header { padding-top: 16px; }
+h1 { font-size: 15px; }
+form { display: grid; gap: 8px; margin-top: 12px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#status { margin-top: 12px; }
+#status.error { color: var(--danger); }
+section { margin-top: 20px; padding: 0 8px; }
+h2 { padding: 0 8px 4px; font-weight: 500; color: var(--secondary); }
+#recent li { display: flex; align-items: center; gap: 4px; }
+#recent .row { flex: 1; min-width: 0; display: block; text-align: left; padding: 6px 8px; }
+#recent .row span { display: block; }
+#recent .empty { padding: 4px 8px; color: var(--secondary); }
+footer { margin-top: 12px; padding: 8px; border-top: 1px solid var(--line); }
+footer button { width: 100%; }

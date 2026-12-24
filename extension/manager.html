@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Full-page manager: browse, search, restore, rename, export and delete sessions, and change settings. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session Mate</title>
+  <link rel="icon" href="icons/icon.svg">
+  <script src="lib/theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="manager.css">
+  <script type="module" src="manager.js"></script>
+</head>
+<body>
+  <aside>
+    <header>
+      <img src="icons/icon.svg" alt="" width="24" height="24">
+      <h1>Session Mate <span id="version" class="version"></span></h1>
+    </header>
+    <input id="search" type="search" placeholder="Search sessions and tabs" aria-label="Search sessions and tabs">
+    <nav id="nav" aria-label="Sessions"></nav>
+    <footer><button id="settings-link" class="plain" type="button">Settings</button></footer>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+
+  <div id="toast" role="status" hidden></div>
+
+  <dialog id="name-dialog" aria-labelledby="name-title">
+    <form method="dialog">
+      <h2 id="name-title"></h2>
+      <input id="name-input" type="text" maxlength="200" aria-labelledby="name-title" autocomplete="off">
+      <div class="actions">
+        <button type="button" id="name-cancel">Cancel</button>
+        <button class="primary" id="name-ok" value="ok"></button>
+      </div>
+    </form>
+  </dialog>
+  <input id="backup-file" type="file" accept=".json,application/json" hidden aria-label="Backup file">
+</body>
+</html>

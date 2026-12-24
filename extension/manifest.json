@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Session Mate",
+  "version": "0.0.0",
+  "description": "Save, restore and export your tabs. Everything stays on your computer.",
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" },
+  "permissions": ["tabs", "storage", "unlimitedStorage", "alarms"],
+  "incognito": "not_allowed",
+  "background": { "scripts": ["background.js"], "type": "module" },
+  "action": {
+    "default_title": "Session Mate",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg",
+    "default_area": "navbar"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "session-mate@session-mate",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
